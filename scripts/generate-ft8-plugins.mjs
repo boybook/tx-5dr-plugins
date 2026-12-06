@@ -21,7 +21,7 @@ const plugins = [
 const contestDescriptions = {
   'arrl-digital': 'Digital contest using four-character Maidenhead grids on HF and 6M. 2026: 2026-06-06 18:00 UTC to 2026-06-07 23:59 UTC.',
   'ft-roundup': 'FT4/FT8 contest using signal reports with state, province, or serial exchanges. 2026: 2026-12-05 18:00 UTC to 2026-12-06 23:59 UTC.',
-  'ft-challenge': 'FT4/FT8 contest using signal reports and four-character Maidenhead grids. 2026: 2026-12-05 00:00 UTC to 2026-12-06 23:59 UTC.',
+  'ft-challenge': 'FT4/FT8 contest using signal reports and four-character Maidenhead grids (30h window, 24h scoring time). 2026: 2026-12-05 18:00 UTC to 2026-12-06 23:59 UTC.',
   'european-ft8-dx': 'FT8 DX contest using four-character Maidenhead grids on HF. 2026: 2026-04-11 12:00 UTC to 2026-04-12 11:59 UTC.',
   'european-ft4-dx': 'FT4 DX contest using four-character Maidenhead grids on HF. 2026: 2026-02-21 12:00 UTC to 2026-02-22 11:59 UTC.',
   'rsgb-ft4-international-activity-day': 'FT4 activity contest using grid exchange and continent/DXCC scoring. 2026: 2026-04-11 12:00 UTC to 2026-04-12 11:59 UTC.',
@@ -42,10 +42,10 @@ const contestDescriptions = {
 // must equal the runtime definition's minPluginApiVersion
 // (shared/ft8-contest-family/src/ft-contests.ts and ww-digi/index.ts); keep the
 // versions in step with the runtime definitions as well.
-const DEFAULT_PACKAGE_VERSION = '1.0.1';
+const DEFAULT_PACKAGE_VERSION = '1.0.2';
 const DEFAULT_MIN_PLUGIN_API_VERSION = '2.6.0';
 const packageOverrides = {
-  'contest-ww-digi': { version: '1.0.2' },
+  'contest-ww-digi': { version: '1.0.3' },
 };
 
 const root = process.cwd();

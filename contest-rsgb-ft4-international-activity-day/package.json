@@ -1,6 +1,6 @@
 {
   "name": "tx5dr-plugin-contest-rsgb-ft4-international-activity-day",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "main": "dist/index.mjs",
