@@ -18,7 +18,6 @@ import {
   oncePerBand,
   requireExchangeAndFinalAck,
   scoreBy,
-  standardFT8ContestLogbook,
   type ContestExchangeFields,
   type ContestValidationIssue,
   type FT8ContestDefinition,
@@ -30,6 +29,7 @@ import {
 import type { AnyPluginDefinition } from '@tx5dr/plugin-api';
 import type { StrategyPluginContext } from '@tx5dr/plugin-api';
 import { contestLocales } from './contest-runtime.js';
+import { createFTContestLogbook } from './ft-contest-logbook.js';
 import {
   createStandardQSOPluginRuntime,
   standardQSOQuickSettings,
@@ -325,7 +325,10 @@ function contestPlugin<TExchange, TQso extends FT8ContestQso<TExchange>>(
     quickSettings: standardQSOQuickSettings,
     permissions: CONTEST_LOGBOOK_PERMISSIONS,
     contest,
-    logbook: standardFT8ContestLogbook({ contest }),
+    logbook: createFTContestLogbook({
+      contest,
+      operatingTimeLimit: CONTEST_OPERATING_TIME_LIMITS[name],
+    }),
     runtime: (_contest: AnyContest, ctx: StrategyPluginContext) => createStandardQSOPluginRuntime(ctx),
   });
 }
