@@ -127,6 +127,20 @@
   },
   "versions": [
     {
+      "version": "1.0.2",
+      "minPluginApiVersion": "2.6.0",
+      "permissions": [
+        "logbook:session",
+        "plugin:event-bus"
+      ],
+      "sha256": "478a3eb9ca79a258e145a3115407f1a10dbc804f11022d870c7b559ae746ea2a",
+      "size": 369664,
+      "artifactManifestVersion": 1,
+      "artifactUrl": "https://dl.tx5dr.com/plugins/market/artifacts/contest-nccc-ft4-sprint/1.0.2.zip",
+      "publishedAt": "2026-12-06T05:00:48.804Z",
+      "sourceCommit": "0fceb15ed47e3edf6d6ca260a343853abf8b5dbc"
+    },
+    {
       "version": "1.0.1",
       "minPluginApiVersion": "2.6.0",
       "permissions": [

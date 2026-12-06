@@ -127,6 +127,20 @@
   },
   "versions": [
     {
+      "version": "1.0.2",
+      "minPluginApiVersion": "2.6.0",
+      "permissions": [
+        "logbook:session",
+        "plugin:event-bus"
+      ],
+      "sha256": "39fc3b8fd33f046d43d89ce7a392087f677f4a0397c09c061b9b6da0c848ba5c",
+      "size": 369730,
+      "artifactManifestVersion": 1,
+      "artifactUrl": "https://dl.tx5dr.com/plugins/market/artifacts/contest-rsgb-ft4-international-activity-day/1.0.2.zip",
+      "publishedAt": "2026-12-06T05:00:48.804Z",
+      "sourceCommit": "0fceb15ed47e3edf6d6ca260a343853abf8b5dbc"
+    },
+    {
       "version": "1.0.1",
       "minPluginApiVersion": "2.6.0",
       "permissions": [

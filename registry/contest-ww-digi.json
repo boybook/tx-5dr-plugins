@@ -436,6 +436,21 @@
   },
   "versions": [
     {
+      "version": "1.0.3",
+      "minPluginApiVersion": "2.6.0",
+      "permissions": [
+        "logbook:session",
+        "operator:transmit-control",
+        "plugin:event-bus"
+      ],
+      "sha256": "5480fca45f5b8d22afb75d4c935bb7ace81aca6498b2f75eafb7e37c23ed17f6",
+      "size": 409575,
+      "artifactManifestVersion": 1,
+      "artifactUrl": "https://dl.tx5dr.com/plugins/market/artifacts/contest-ww-digi/1.0.3.zip",
+      "publishedAt": "2026-12-06T05:00:48.804Z",
+      "sourceCommit": "0fceb15ed47e3edf6d6ca260a343853abf8b5dbc"
+    },
+    {
       "version": "1.0.2",
       "minPluginApiVersion": "2.6.0",
       "permissions": [

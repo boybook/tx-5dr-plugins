@@ -127,6 +127,20 @@
   },
   "versions": [
     {
+      "version": "1.0.2",
+      "minPluginApiVersion": "2.6.0",
+      "permissions": [
+        "logbook:session",
+        "plugin:event-bus"
+      ],
+      "sha256": "7912cd0087a796adf6802c2312b557b2f7662fdbb3348ab736f21ba9c7acd11c",
+      "size": 369684,
+      "artifactManifestVersion": 1,
+      "artifactUrl": "https://dl.tx5dr.com/plugins/market/artifacts/contest-ybdxpi-ft8/1.0.2.zip",
+      "publishedAt": "2026-12-06T05:00:48.804Z",
+      "sourceCommit": "0fceb15ed47e3edf6d6ca260a343853abf8b5dbc"
+    },
+    {
       "version": "1.0.1",
       "minPluginApiVersion": "2.6.0",
       "permissions": [

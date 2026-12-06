@@ -127,6 +127,20 @@
   },
   "versions": [
     {
+      "version": "1.0.2",
+      "minPluginApiVersion": "2.6.0",
+      "permissions": [
+        "logbook:session",
+        "plugin:event-bus"
+      ],
+      "sha256": "00a52fce9a752d7864a9e9a3864e28229d34c975ec71577d356b923674eb1b85",
+      "size": 369697,
+      "artifactManifestVersion": 1,
+      "artifactUrl": "https://dl.tx5dr.com/plugins/market/artifacts/contest-ft8-activity-europe/1.0.2.zip",
+      "publishedAt": "2026-12-06T05:00:48.804Z",
+      "sourceCommit": "0fceb15ed47e3edf6d6ca260a343853abf8b5dbc"
+    },
+    {
       "version": "1.0.1",
       "minPluginApiVersion": "2.6.0",
       "permissions": [

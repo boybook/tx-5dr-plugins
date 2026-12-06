@@ -127,6 +127,20 @@
   },
   "versions": [
     {
+      "version": "1.0.2",
+      "minPluginApiVersion": "2.6.0",
+      "permissions": [
+        "logbook:session",
+        "plugin:event-bus"
+      ],
+      "sha256": "02cc9eed69c9fe511d3f80505f9e70526d85c3f5e488b1c45f50879a0dc09422",
+      "size": 369685,
+      "artifactManifestVersion": 1,
+      "artifactUrl": "https://dl.tx5dr.com/plugins/market/artifacts/contest-ft8-activity-na/1.0.2.zip",
+      "publishedAt": "2026-12-06T05:00:48.804Z",
+      "sourceCommit": "0fceb15ed47e3edf6d6ca260a343853abf8b5dbc"
+    },
+    {
       "version": "1.0.1",
       "minPluginApiVersion": "2.6.0",
       "permissions": [

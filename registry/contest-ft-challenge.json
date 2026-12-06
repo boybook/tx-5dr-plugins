@@ -2,13 +2,13 @@
   "name": "contest-ft-challenge",
   "meta": {
     "title": "FT Challenge",
-    "description": "FT4/FT8 contest using signal reports and four-character Maidenhead grids. 2026: 2026-12-05 00:00 UTC to 2026-12-06 23:59 UTC.",
-    "readmeMarkdown": "# FT Challenge\n\nOfficial TX-5DR Marketplace strategy plugin for the FT Challenge.\n\nFT4/FT8 contest using signal reports and four-character Maidenhead grids. 2026: 2026-12-05 00:00 UTC to 2026-12-06 23:59 UTC.\n\nThis artifact uses the shared FT8/FT4 contest session, logbook UI, standard QSO runtime, contest scoring projection, ADIF import/export, and official submission format.\n",
+    "description": "FT4/FT8 contest using signal reports and four-character Maidenhead grids (30h window, 24h scoring time). 2026: 2026-12-05 18:00 UTC to 2026-12-06 23:59 UTC.",
+    "readmeMarkdown": "# FT Challenge\n\nOfficial TX-5DR Marketplace strategy plugin for the FT Challenge.\n\nFT4/FT8 contest using signal reports and four-character Maidenhead grids (30h window, 24h scoring time). 2026: 2026-12-05 18:00 UTC to 2026-12-06 23:59 UTC.\n\nThis artifact uses the shared FT8/FT4 contest session, logbook UI, standard QSO runtime, contest scoring projection, ADIF import/export, and official submission format.\n",
     "readmeSourceUrl": "https://github.com/boybook/tx-5dr-plugins/blob/main/contest-ft-challenge/README.md",
     "locales": {
       "en": {
         "pluginName": "FT Challenge",
-        "pluginDescription": "FT4/FT8 contest using signal reports and four-character Maidenhead grids. 2026: 2026-12-05 00:00 UTC to 2026-12-06 23:59 UTC.",
+        "pluginDescription": "FT4/FT8 contest using signal reports and four-character Maidenhead grids (30h window, 24h scoring time). 2026: 2026-12-05 18:00 UTC to 2026-12-06 23:59 UTC.",
         "strategyOverview": "Workflow overview",
         "strategyOverviewDesc": "This QSO workflow follows the standard FT8/FT4 flow, including answering others' CQ, automatic target selection, timeout handling, and retry behavior.",
         "autoReplyToCQ": "Answer others' CQ",
@@ -42,7 +42,7 @@
       },
       "ja": {
         "pluginName": "FT Challenge",
-        "pluginDescription": "FT4/FT8 contest using signal reports and four-character Maidenhead grids. 2026: 2026-12-05 00:00 UTC to 2026-12-06 23:59 UTC.",
+        "pluginDescription": "FT4/FT8 contest using signal reports and four-character Maidenhead grids (30h window, 24h scoring time). 2026: 2026-12-05 18:00 UTC to 2026-12-06 23:59 UTC.",
         "strategyOverview": "交信方式の説明",
         "strategyOverviewDesc": "CQ 応答、自動選局、タイムアウト、再試行を含む標準 FT8/FT4 手順です。",
         "autoReplyToCQ": "他局の CQ に自動応答",
@@ -76,7 +76,7 @@
       },
       "zh": {
         "pluginName": "FT Challenge",
-        "pluginDescription": "FT4/FT8 contest using signal reports and four-character Maidenhead grids. 2026: 2026-12-05 00:00 UTC to 2026-12-06 23:59 UTC.",
+        "pluginDescription": "FT4/FT8 contest using signal reports and four-character Maidenhead grids (30h window, 24h scoring time). 2026: 2026-12-05 18:00 UTC to 2026-12-06 23:59 UTC.",
         "strategyOverview": "机制说明",
         "strategyOverviewDesc": "该通联机制负责回应 CQ、自动选台、超时和重试等标准 FT8/FT4 流程。",
         "autoReplyToCQ": "自动回应他人 CQ",
@@ -126,6 +126,20 @@
     "screenshots": []
   },
   "versions": [
+    {
+      "version": "1.0.2",
+      "minPluginApiVersion": "2.6.0",
+      "permissions": [
+        "logbook:session",
+        "plugin:event-bus"
+      ],
+      "sha256": "b98b2cf2e620e4d90242d93e5ea639c6c7f0552065ebca966244625d129ce556",
+      "size": 369788,
+      "artifactManifestVersion": 1,
+      "artifactUrl": "https://dl.tx5dr.com/plugins/market/artifacts/contest-ft-challenge/1.0.2.zip",
+      "publishedAt": "2026-12-06T05:00:48.804Z",
+      "sourceCommit": "0fceb15ed47e3edf6d6ca260a343853abf8b5dbc"
+    },
     {
       "version": "1.0.1",
       "minPluginApiVersion": "2.6.0",
