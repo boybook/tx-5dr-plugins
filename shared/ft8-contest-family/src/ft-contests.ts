@@ -115,13 +115,31 @@ function frequencyKhz(qso: ContestStationQso): number {
   return Number.isFinite(qso.frequencyKhz) ? Math.round(qso.frequencyKhz ?? 0) : 0;
 }
 
+export interface ContestOperatingTimeRule {
+  readonly maxOperatingMinutes: number;
+  readonly minOffTimeMinutes: number;
+  readonly maxOffTimePeriods?: number;
+}
+
+export const CONTEST_OPERATING_TIME_LIMITS: Readonly<Partial<Record<FTContestPluginName, ContestOperatingTimeRule>>> = Object.freeze({
+  'arrl-digital': { maxOperatingMinutes: 24 * 60, minOffTimeMinutes: 60, maxOffTimePeriods: 2 },
+  'ft-challenge': { maxOperatingMinutes: 24 * 60, minOffTimeMinutes: 30 },
+  'ft-roundup': { maxOperatingMinutes: 24 * 60, minOffTimeMinutes: 30 },
+});
+
+function formatCabrilloSnr(snr: number): string {
+  const sign = snr < 0 ? '-' : '+';
+  const magnitude = Math.abs(Math.trunc(snr));
+  return `${sign}${String(magnitude).padStart(2, '0')}`;
+}
+
 function gridText(exchange?: GridExchange): string {
   return exchange?.grid ?? '';
 }
 
 function gridSnrText(exchange?: GridAndSnrExchange): string {
   if (!exchange) return '';
-  return `${exchange.snr} ${exchange.grid}`.trim();
+  return `${formatCabrilloSnr(exchange.snr)} ${exchange.grid}`.trim();
 }
 
 function roundupText(exchange?: RoundupExchange): string {
@@ -135,8 +153,10 @@ function cabrillo<TQso extends ContestStationQso<TExchange>, TExchange>(
 ) {
   return cabrilloSubmission<TQso>({
     headers: () => [['CONTEST', contestId]],
-    qsoLine: (qso) =>
-      `QSO: ${frequencyKhz(qso)} DG ${isoCabrilloDateTime(qso.startTime)} ${qso.operatorCallsign} ${exchangeText(qso.sentExchange)} ${qso.callsign} ${exchangeText(qso.receivedExchange)}`,
+    qsoLine: (qso) => {
+      const prefix = qso.status === 'x-qso' ? 'X-QSO:' : 'QSO:';
+      return `${prefix} ${frequencyKhz(qso)} DG ${isoCabrilloDateTime(qso.startTime)} ${qso.operatorCallsign} ${exchangeText(qso.sentExchange)} ${qso.callsign} ${exchangeText(qso.receivedExchange)}`;
+    },
   });
 }
 
@@ -386,7 +406,7 @@ export const arrlDigitalContest = gridContest({
 export const ftChallengeContest = defineFT8Contest<GridAndSnrExchange, GridSnrContestQso>({
   id: 'ft-challenge',
   rulesetVersion: '2026.1',
-  edition: edition('2026', '2026-12-05T00:00:00.000Z', '2026-12-06T23:59:59.000Z', 'https://www.rttycontesting.com/ft-challenge/rules/'),
+  edition: edition('2026', '2026-12-05T18:00:00.000Z', '2026-12-06T23:59:59.000Z', 'https://www.rttycontesting.com/ft-challenge/rules/'),
   modes: ['FT8', 'FT4'],
   bands: ['80M', '40M', '20M', '15M', '10M'],
   exchange: gridAndSnrExchange({ missingGrid: 'ZZ00' }),
@@ -397,9 +417,9 @@ export const ftChallengeContest = defineFT8Contest<GridAndSnrExchange, GridSnrCo
   }),
   submission: cabrillo<GridSnrContestQso, GridAndSnrExchange>('FT-CHALLENGE', gridSnrText),
   presentation: {
-    summary: 'FT8/FT4 contest using a signal report and four-character Maidenhead grid exchange.',
-    scoring: 'One point plus one point per 3000 km step; grid fields provide multipliers.',
-    exchange: 'Signal report and four-character Maidenhead grid',
+    summary: '30-hour FT8/FT4 contest (up to 24 hours scoring time; off-times >= 30 min) using signal report and four-character Maidenhead grid exchange.',
+    scoring: 'One point plus one point per 3000 km step; grid fields multiply per band; QSOs past 24h scoring time stay in the log but are not scored.',
+    exchange: 'Signal report (SNR) and four-character Maidenhead grid (ZZ00 if missing)',
   },
 });
 

@@ -4,7 +4,9 @@ import {
   africaFt4DxContest,
   arrlDigitalContest,
   bataviaFt8Contest,
+  CONTEST_OPERATING_TIME_LIMITS,
   ft8ActivityEuropeContest,
+  ftChallengeContest,
   ftContestBuiltinPluginEntries,
   ftContestCatalog,
   ftRoundupContest,
@@ -147,5 +149,48 @@ describe('FT contest catalog', () => {
       startTime: Date.parse('2026-03-07T12:30:00Z'),
       receivedExchange: { grid: 'PM95' },
     })).toMatchObject({ points: 1 });
+  });
+
+  it('aligns FT Challenge 2026 window, Cabrillo signed SNR formatting, X-QSO lines, and 24h operating limits with official rules', () => {
+    expect(ftChallengeContest.edition.startAt).toBe('2026-12-05T18:00:00.000Z');
+    expect(ftChallengeContest.edition.endAt).toBe('2026-12-06T23:59:59.000Z');
+    expect(CONTEST_OPERATING_TIME_LIMITS['ft-challenge']).toEqual({
+      maxOperatingMinutes: 24 * 60,
+      minOffTimeMinutes: 30,
+    });
+    expect(CONTEST_OPERATING_TIME_LIMITS['arrl-digital']).toEqual({
+      maxOperatingMinutes: 24 * 60,
+      minOffTimeMinutes: 60,
+      maxOffTimePeriods: 2,
+    });
+
+    const cabrillo = ftChallengeContest.submission.format([
+      {
+        callsign: 'KL7DE',
+        operatorCallsign: 'W0YK',
+        operatorGrid: 'CM97',
+        band: '20M',
+        mode: 'FT8',
+        frequencyKhz: 14090,
+        startTime: Date.parse('2026-12-05T18:33:00Z'),
+        status: 'included',
+        sentExchange: { snr: -3, grid: 'CM97' },
+        receivedExchange: { snr: 1, grid: 'BE49' },
+      },
+      {
+        callsign: 'DL1XYZ',
+        operatorCallsign: 'W0YK',
+        operatorGrid: 'CM97',
+        band: '20M',
+        mode: 'FT8',
+        frequencyKhz: 14090,
+        startTime: Date.parse('2026-12-05T18:35:00Z'),
+        status: 'x-qso',
+        sentExchange: { snr: 0, grid: 'CM97' },
+        receivedExchange: { snr: -12, grid: 'ZZ00' },
+      },
+    ]);
+    expect(cabrillo).toContain('QSO: 14090 DG 2026-12-05 1833 W0YK -03 CM97 KL7DE +01 BE49');
+    expect(cabrillo).toContain('X-QSO: 14090 DG 2026-12-05 1835 W0YK +00 CM97 DL1XYZ -12 ZZ00');
   });
 });
